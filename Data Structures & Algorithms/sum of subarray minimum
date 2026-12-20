@@ -1,0 +1,46 @@
+   class Solution {
+public:
+const long long mod=1e9+7;
+    int sumSubarrayMins(vector<int>& arr) {
+        //ok i need to do it in o(n)
+        vector<int>Rnse;
+        vector<int>Lnse;
+        int n=arr.size();
+stack<pair<int,int>>st; //val idx
+st.push({0,-1});
+        for(int i=0;i<n;i++){
+            
+            while(st.top().first>=arr[i]){
+                st.pop();
+            }
+            Lnse.push_back(st.top().second);
+            st.push({arr[i],i});
+            // cout<<Lnse[i]<<" ";
+        }
+
+        //lly i have to make one for the Rnse 
+        stack<pair<int,int>>st2;
+        st2.push({0,n});
+        // cout<<st2.top().second<<endl;
+        for(int i=n-1;i>=0;i--){
+            while(st2.top().first>arr[i]){
+                st2.pop();
+
+            }
+            Rnse.push_back(st2.top().second);
+            st2.push({arr[i],i});
+            
+        }
+        reverse(Rnse.begin(),Rnse.end());
+        //now i have to calculate just
+        long long ans=0;
+        for(int i=0;i<n;i++){
+            long long left=i-Lnse[i];
+            long long right=Rnse[i]-i;
+            long long ways=(left*right)%mod;
+ans = (ans +((1LL*arr[i])%mod)*ways)%mod;
+        }
+        return static_cast<int>(ans);
+        
+    }
+};
